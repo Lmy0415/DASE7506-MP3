@@ -1,0 +1,6 @@
+{
+  "use_ranker": false,
+  "align_projection": true,
+  "semantic_repairs": true,
+  "policy": "v5-rule-frozen-2026-11-12"
+}

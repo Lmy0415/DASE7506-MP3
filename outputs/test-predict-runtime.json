@@ -1,0 +1,52 @@
+{
+  "wall_seconds": 697.085793324,
+  "cpu_user_seconds": 2208.734513,
+  "cpu_system_seconds": 171.807214,
+  "largest_child_peak_rss_kib": 4920248,
+  "peak_aggregate_rss_sampled_bytes": 5061775360,
+  "sampling_interval_seconds": 0.05,
+  "samples": 13359,
+  "aggregate_rss_scope": "all processes in this dedicated container, including the profiler and small read-only progress samplers",
+  "virtual_address_limit_bytes": -1,
+  "command": [
+    "/opt/model-venv/bin/python",
+    "-m",
+    "mp3_sql.predict",
+    "--split",
+    "test",
+    "--workers",
+    "1",
+    "--method",
+    "/arbor/n41-consensus-test/source/submission.py",
+    "--checkpoint",
+    "/arbor/n41-consensus-test/config.json",
+    "--output",
+    "/arbor/n41-consensus-test/outputs/predictions.json"
+  ],
+  "source_config_sha256": {
+    "/arbor/n41-consensus-test/source/submission.py": "069c74332bb08785eb12be2fd0479c2d23502d2a97422141280604eec1fcb733",
+    "/arbor/n41-consensus-test/config.json": "2819bb4e460b45299b166bde02a24ff94c72ef32e9bc94815673f3a38b75380c"
+  },
+  "environment": {
+    "PYTHONPATH": "/benchmark:/arbor/n41-consensus-test/source",
+    "MP3_MODEL_FLAVOR": "",
+    "MP3_BASE_MODEL": "/base_model",
+    "MP3_ADAPTER_DIR": "/arbor/n41-consensus-test/adapter",
+    "MP3_DYNAMIC_INT8": "0",
+    "MP3_TIED_INT8": null,
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "python": "3.12.16 (main, Nov  5 2026, 08:06:51) [GCC 12.2.0]",
+  "machine": "aarch64",
+  "versions": {
+    "torch": "2.7.1",
+    "transformers": "4.53.2",
+    "peft": "0.17.1",
+    "safetensors": "0.8.0",
+    "sqlglot": "27.29.0"
+  },
+  "exit_code": 0
+}

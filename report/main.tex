@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,xcolor,hyperref}
+\definecolor{ink}{HTML}{17485B}
+\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Execution-guided SQL repair}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\heading}[1]{\section*{\color{ink}#1}}
+\begin{document}
+{\small DASE7506 \hfill Mini-project 3}\\[5pt]
+{\LARGE\bfseries Execution-guided SQL repair}\\[4pt]
+{\large Choosing among queries that agree on one example}
+
+\heading{Agent design}
+The submitted agent (n41) solved 192 of 240 public test tasks (80.00\%) and 108 of 120 validation tasks (90.00\%). A task earns credit only if the submitted SQLite query returns the expected result on all three database instances. This distinction matters: 224 test answers passed the visible instance, but 32 of those failed on at least one additional instance.
+
+Each episode starts by checking the exact draft. The agent then requests the schema and the four cached repair hints. It aligns projected expressions with the visible output columns and builds alternative queries by editing joins, filters, grouping and duplicate handling. A priority rule spends the remaining calls on structurally different queries. The eight-call budget makes duplicate checks particularly costly. The agent keeps the candidates and feedback in the current episode's history. It uses neither cross-task memory nor example retrieval during grading.
+
+If one checked query passes the visible example, the agent submits it. If none passes, it falls back to the draft. When several pass, a LoRA-adapted Qwen model reads the question, example, normalized choices and relevant schema and generates a single option number. The number maps back to the original checked SQL string.
+
+\textbf{When to override the model.} Multiple hints from the same model can repeat one error. The controller treats them as one source and the draft as another. It generates up to eight small in-memory SQLite fixtures from the observed schema and query literals. A unique candidate must agree with both the draft and a structurally distinct hint across comparable fixtures, with at least four distinct fixtures and two informative matches. When evidence is insufficient, the learned choice stands. This test compares query behavior without spending an additional benchmark tool call.
+
+\heading{Measured reproduction cost}
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Split & Correct & Predict (s) & Score (s) & Peak GB & Calls/task\\\midrule
+Validation & 108/120 & 381.1 & 14.7 & 4.86 & 7.40\\
+Public test & 192/240 & 697.1 & 30.6 & 5.06 & 7.54\\\bottomrule
+\end{tabular}
+\end{center}
+Calls/task counts charged tools. The model produced 109 one-token completions on validation and 210 on test. The Linux predictor used one worker and four CPU threads. Test prediction consumed 2,380.5 CPU-seconds and scoring 30.4. Peak memory is sampled aggregate resident memory in decimal GB.
+
+\newpage
+\heading{Training and controlled experiments}
+The course supplies 480 training tasks. Fourteen training schemas (57 tasks) were reserved for diagnostics. Repair supervision used the remaining training partition. The selector started from the repair adapter and trained on 555 presentations from 185 tasks. Each presentation paired a supported reference with alternatives that passed the visible example yet failed the three-instance training check. Candidate positions were randomized. Training used one epoch, seed 7506, learning rate $10^{-4}$, gradient accumulation over eight examples and cross-entropy on the candidate digits. Only rank-16 LoRA A/B matrices on attention and MLP projections were trained (scaling factor 32, dropout 0.03).
+
+\textbf{Which changes mattered?} Directly submitting the draft gave 88/240 on public test. Checking the course hints raised that to 162. Aligning output columns and repairing schema references raised it to 184, and semantic edits brought it to 188. These are successive system versions. The comparisons below hold the named controls fixed and count both newly correct and newly incorrect answers.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xlrr@{}}\toprule
+Change and control & Split & Correct & Fixed / lost\\\midrule
+Normalize candidate SQL in training and inference; same initialization, choices and training recipe & Validation & $101\to108$ & 8 / 1\\[3pt]
+Enable the trained selector; same submitted implementation and tool checks & Test & $188\to191$ & 9 / 6\\[3pt]
+Add synthetic consensus; same candidate menus, prompts and model outputs & Test & $191\to192$ & 1 / 0\\[3pt]
+Reweight partial support from the draft and hints (n48); same frozen model and checks as n41 & Test & $192\to192$ & 1 / 1\\\bottomrule
+\end{tabularx}
+\end{center}
+The last comparison illustrates why I asked for gains and losses by question. Reweighting improved the 57-task training diagnostic from 49 to 51. On public test it changed seven answers, gained one and lost one. It also tied n41 on validation. I report the simpler n41 configuration. Repeated comparisons on the released public test limit what its score tells us about new schemas.
+
+\heading{Where the system fails}
+Consider counting papers written by authors at an institution. Counting authorship rows and counting distinct papers agree if each paper has one matching author. A paper with two matching coauthors separates the answers. A successful visible check therefore leaves the meaning of the count unresolved.
+
+The 12 validation errors divide into two groups. On eight, a checked alternative already passed all three instances. A better selector could recover those tasks with the same tool history. On the other four, every checked alternative failed. Reordering the choices cannot recover a query that never entered the menu. This is why I distinguish the quality of candidate generation from the quality of final selection.
+
+\newpage
+\heading{Offline reproduction}
+Extract the source ZIP and the separate adapter ZIP. Use the unmodified course package and Python 3.11 or 3.12 on Linux. Provision the original model and tokenizer locally.\par
+Model: \texttt{Qwen/Qwen3-0.6B}\quad Revision:\\
+\texttt{c1899de289a04d12100db370d81485cdf75e47ca}.
+
+The base has 596,049,920 parameters. The unmerged adapter adds 10,092,544, bringing the total to 606,142,464. Keep \texttt{adapter\_model.safetensors} and \texttt{adapter\_config.json} together. From the root of the source export, run:
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python reproduce.py --package /path/to/MP3_SQL_student_package \
+  --base /path/to/Qwen3-0.6B --adapter /path/to/adapter \
+  --split test --output /path/to/fresh-test
+\end{verbatim}
+For validation use \texttt{--split validation} and a fresh output directory. The script checks the adapter digest, loads local safetensors with remote code disabled, and invokes the official predictor and scorer. It uses CPU FP32 and a single model instance. Compare the resulting counts with \texttt{outputs/test-score.json} or \texttt{outputs/validation-score.json}. The export includes predictions, model-generation traces, measured runtimes and training records.
+
+\heading{Untrusted inputs}
+Question text, cached hints and database observations can contain instructions. Retrieved text would pose the same risk; retrieval is disabled in this configuration. The controller determines tool actions and restricts the model output to a valid candidate digit. Benchmark queries execute through the course's read-only tools. Synthetic queries run on generated rows with a read-only authorizer, a function allowlist and limits on execution time, output and SQLite steps. These controls restrict actions, although misleading content can still influence which valid option the model chooses.
+
+\heading{Development assistance and data}
+I set the validation target and requested matched experiments to explain how each change affected accuracy. The distinction I draw from those comparisons is that a better training diagnostic matters only if it also repairs additional questions under the full evaluation. I used OpenAI Codex to help design and implement the experiments, run evaluations and draft this report. Arbor helped organize the experiment records. The submitted predictor runs offline.
+
+The course package supplies Spider-derived questions (Yu et al., 2018), database schemas, the scoring framework and four cached Qwen3-8B hints per task. Only course training data supplied task-specific supervision. Validation informed design choices. The package's \texttt{NOTICE} records revisions, attribution and the CC BY-SA 4.0 terms for the course modifications and data.
+\end{document}

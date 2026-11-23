@@ -1,0 +1,11 @@
+{
+  "split": "validation",
+  "n": 120,
+  "original": 108,
+  "correct": 108,
+  "fixed": 0,
+  "broken": 0,
+  "changed_sql": 0,
+  "matched_traces": 120,
+  "matched_generations": 109
+}

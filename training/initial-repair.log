@@ -1,0 +1,119 @@
+{"base_repo": "Qwen/Qwen3-0.6B", "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca", "base_actual_parameters": 596049920, "lora_trainable_parameters": 10092544, "total_actual_parameters": 606142464, "trainable_kind": "LoRA A/B only", "seed": 7506, "epochs": 1, "micro_batch": 1, "gradient_accumulation": 8, "learning_rate": 0.0001, "weight_decay": 0.01, "rank": 16, "alpha": 32, "dropout": 0.03, "max_prompt_tokens": 1280, "max_target_tokens": 512, "train_records": 423, "heldout_training_records": 57, "fit_splits": ["train"], "truncated_prompts": 0, "torch": "2.7.1", "transformers": "4.53.2", "peft": "0.17.1", "device": "mps", "platform": "macOS-26.6.2-arm64-arm-64bit", "base_training_dtype": "float32", "lora_dtype": "float32", "loss": "answer tokens only, mathematically equivalent masked causal cross entropy", "autocast": "disabled for numerical stability"}
+MP3_WORKSPACE/optimization_90/.model-venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py:339: UserWarning: In MPS autocast, but the target dtype is not supported. Disabling autocast.
+MPS Autocast only supports dtype of torch.bfloat16 and torch.float16 currently.
+  warnings.warn(error_message)
+{"micro_step": 4, "loss": 1.544164776802063, "elapsed_seconds": 15.877656291006133}
+{"micro_step": 8, "loss": 2.5551974773406982, "elapsed_seconds": 29.26807445799932}
+{"epoch": 1, "position": 8, "epoch_records": 423, "optimizer_step": 1, "total_optimizer_steps": 53, "loss": 2.108155220746994, "learning_rate": 2.3564194950050962e-05, "elapsed_seconds": 29.963578541006427, "tokens_seen": 3481, "tokens_per_second": 116.1743746741099, "mps_allocated_bytes": 2577216256, "pid": 11060}
+{"micro_step": 12, "loss": 1.566509485244751, "elapsed_seconds": 42.99047945800703}
+{"micro_step": 16, "loss": 1.7385176420211792, "elapsed_seconds": 60.075800124992384}
+{"epoch": 1, "position": 16, "epoch_records": 423, "optimizer_step": 2, "total_optimizer_steps": 53, "loss": 2.2376511991024017, "learning_rate": 4.7004271132394266e-05, "elapsed_seconds": 60.25188408300164, "tokens_seen": 7571, "tokens_per_second": 125.65582164319311, "mps_allocated_bytes": 2595803648, "pid": 11060}
+{"micro_step": 20, "loss": 2.240955114364624, "elapsed_seconds": 76.14173633299652}
+{"micro_step": 24, "loss": 2.3272621631622314, "elapsed_seconds": 92.95916558298632}
+{"epoch": 1, "position": 24, "epoch_records": 423, "optimizer_step": 3, "total_optimizer_steps": 53, "loss": 2.20931931771338, "learning_rate": 7.019683648399518e-05, "elapsed_seconds": 93.11920458299574, "tokens_seen": 11537, "tokens_per_second": 123.89495863570491, "mps_allocated_bytes": 2577216256, "pid": 11060}
+{"micro_step": 28, "loss": 1.4376072883605957, "elapsed_seconds": 109.08877958299126}
+{"micro_step": 32, "loss": 1.9656883478164673, "elapsed_seconds": 133.61476320799557}
+{"epoch": 1, "position": 32, "epoch_records": 423, "optimizer_step": 4, "total_optimizer_steps": 53, "loss": 1.575430989265442, "learning_rate": 9.301994877737787e-05, "elapsed_seconds": 133.81249583300087, "tokens_seen": 15408, "tokens_per_second": 115.14619695330484, "mps_allocated_bytes": 2593376512, "pid": 11060}
+{"micro_step": 36, "loss": 1.5860823392868042, "elapsed_seconds": 159.3497723749897}
+{"micro_step": 40, "loss": 0.8118051886558533, "elapsed_seconds": 191.96457916600048}
+{"epoch": 1, "position": 40, "epoch_records": 423, "optimizer_step": 5, "total_optimizer_steps": 53, "loss": 1.468699850142002, "learning_rate": 9.782004921382612e-05, "elapsed_seconds": 194.11163004100672, "tokens_seen": 19054, "tokens_per_second": 98.16001233916164, "mps_allocated_bytes": 2560620544, "pid": 11060}
+{"micro_step": 44, "loss": 1.3465135097503662, "elapsed_seconds": 253.5424899579957}
+{"micro_step": 48, "loss": 1.7676221132278442, "elapsed_seconds": 294.2892433749803}
+{"epoch": 1, "position": 48, "epoch_records": 423, "optimizer_step": 6, "total_optimizer_steps": 53, "loss": 1.1160573177039623, "learning_rate": 9.687098305670605e-05, "elapsed_seconds": 294.5463677079824, "tokens_seen": 21777, "tokens_per_second": 73.93403004578904, "mps_allocated_bytes": 2563874560, "pid": 11060}
+{"micro_step": 52, "loss": 1.1933658123016357, "elapsed_seconds": 332.3442736659781}
+{"micro_step": 56, "loss": 1.0771054029464722, "elapsed_seconds": 356.8129871249839}
+{"epoch": 1, "position": 56, "epoch_records": 423, "optimizer_step": 7, "total_optimizer_steps": 53, "loss": 1.310370333492756, "learning_rate": 9.575728086215092e-05, "elapsed_seconds": 357.7481966659834, "tokens_seen": 24754, "tokens_per_second": 69.19391971977406, "mps_allocated_bytes": 2577216256, "pid": 11060}
+{"micro_step": 60, "loss": 1.4470090866088867, "elapsed_seconds": 382.46664612498716}
+{"micro_step": 64, "loss": 1.6810330152511597, "elapsed_seconds": 409.3723929999978}
+{"epoch": 1, "position": 64, "epoch_records": 423, "optimizer_step": 8, "total_optimizer_steps": 53, "loss": 1.2401616405695677, "learning_rate": 9.448285454973738e-05, "elapsed_seconds": 409.5964467499871, "tokens_seen": 28494, "tokens_per_second": 69.56603316774476, "mps_allocated_bytes": 2593376512, "pid": 11060}
+{"micro_step": 68, "loss": 0.9363027215003967, "elapsed_seconds": 439.687587249995}
+{"micro_step": 72, "loss": 0.9944114685058594, "elapsed_seconds": 458.2900932079938}
+{"epoch": 1, "position": 72, "epoch_records": 423, "optimizer_step": 9, "total_optimizer_steps": 53, "loss": 0.9956845715641975, "learning_rate": 9.305218058836778e-05, "elapsed_seconds": 458.5771286249801, "tokens_seen": 32328, "tokens_per_second": 70.4963199907807, "mps_allocated_bytes": 2577216256, "pid": 11060}
+{"micro_step": 76, "loss": 0.4436241388320923, "elapsed_seconds": 486.24256008298835}
+{"micro_step": 80, "loss": 0.6889092326164246, "elapsed_seconds": 512.48706020799}
+{"epoch": 1, "position": 80, "epoch_records": 423, "optimizer_step": 10, "total_optimizer_steps": 53, "loss": 0.9033165760338306, "learning_rate": 9.14702842725101e-05, "elapsed_seconds": 512.8091544159979, "tokens_seen": 35747, "tokens_per_second": 69.70819395903673, "mps_allocated_bytes": 2593376512, "pid": 11060}
+{"micro_step": 84, "loss": 0.8936827778816223, "elapsed_seconds": 558.2569444999972}
+{"micro_step": 88, "loss": 1.0917320251464844, "elapsed_seconds": 684.46503987498}
+{"epoch": 1, "position": 88, "epoch_records": 423, "optimizer_step": 11, "total_optimizer_steps": 53, "loss": 1.0210608169436455, "learning_rate": 8.974272207066767e-05, "elapsed_seconds": 685.2519115000032, "tokens_seen": 39606, "tokens_per_second": 57.79772275761075, "mps_allocated_bytes": 2583044864, "pid": 11060}
+{"micro_step": 92, "loss": 0.7256509065628052, "elapsed_seconds": 728.7661566250026}
+{"micro_step": 96, "loss": 0.9726243615150452, "elapsed_seconds": 762.0847033330065}
+{"epoch": 1, "position": 96, "epoch_records": 423, "optimizer_step": 12, "total_optimizer_steps": 53, "loss": 0.8870799019932747, "learning_rate": 8.787556210808101e-05, "elapsed_seconds": 762.4585759579786, "tokens_seen": 43886, "tokens_per_second": 57.55853679638943, "mps_allocated_bytes": 2583044864, "pid": 11060}
+{"micro_step": 100, "loss": 0.9181094169616699, "elapsed_seconds": 790.3032755829918}
+{"micro_step": 104, "loss": 0.6877728700637817, "elapsed_seconds": 820.522098040994}
+{"epoch": 1, "position": 104, "epoch_records": 423, "optimizer_step": 13, "total_optimizer_steps": 53, "loss": 0.997439980506897, "learning_rate": 8.587536285221656e-05, "elapsed_seconds": 821.6182381249964, "tokens_seen": 46881, "tokens_per_second": 57.05934681657807, "mps_allocated_bytes": 2558023168, "pid": 11060}
+{"micro_step": 108, "loss": 1.3534449338912964, "elapsed_seconds": 834.460371041001}
+{"micro_step": 112, "loss": 3.9329140186309814, "elapsed_seconds": 847.8284967499785}
+{"epoch": 1, "position": 112, "epoch_records": 423, "optimizer_step": 14, "total_optimizer_steps": 53, "loss": 1.5802721083164215, "learning_rate": 8.374915007591053e-05, "elapsed_seconds": 847.9912247909815, "tokens_seen": 49860, "tokens_per_second": 58.79777825801184, "mps_allocated_bytes": 2560620544, "pid": 11060}
+{"micro_step": 116, "loss": 1.1852625608444214, "elapsed_seconds": 862.6933512499963}
+{"micro_step": 120, "loss": 0.616897702217102, "elapsed_seconds": 875.2120633329905}
+{"epoch": 1, "position": 120, "epoch_records": 423, "optimizer_step": 15, "total_optimizer_steps": 53, "loss": 0.9074988812208176, "learning_rate": 8.150439217908556e-05, "elapsed_seconds": 875.3632359579788, "tokens_seen": 53071, "tokens_per_second": 60.6274033680661, "mps_allocated_bytes": 2600600576, "pid": 11060}
+{"micro_step": 124, "loss": 0.2432631403207779, "elapsed_seconds": 887.4412973749859}
+{"micro_step": 128, "loss": 0.8595619201660156, "elapsed_seconds": 896.2061852079933}
+{"epoch": 1, "position": 128, "epoch_records": 423, "optimizer_step": 16, "total_optimizer_steps": 53, "loss": 0.7060943935066462, "learning_rate": 7.91489739557236e-05, "elapsed_seconds": 896.3569496249838, "tokens_seen": 55837, "tokens_per_second": 62.29326388707198, "mps_allocated_bytes": 2577216256, "pid": 11060}
+{"micro_step": 132, "loss": 1.2361499071121216, "elapsed_seconds": 911.6615445000061}
+{"micro_step": 136, "loss": 0.7713356018066406, "elapsed_seconds": 929.6362063749984}
+{"epoch": 1, "position": 136, "epoch_records": 423, "optimizer_step": 17, "total_optimizer_steps": 53, "loss": 1.0072804614901543, "learning_rate": 7.669116889823953e-05, "elapsed_seconds": 929.8934665829875, "tokens_seen": 59396, "tokens_per_second": 63.87398356314751, "mps_allocated_bytes": 2560620544, "pid": 11060}
+{"micro_step": 140, "loss": 0.5650718212127686, "elapsed_seconds": 956.3161422080011}
+{"micro_step": 144, "loss": 1.8467200994491577, "elapsed_seconds": 973.0094510829949}
+{"epoch": 1, "position": 144, "epoch_records": 423, "optimizer_step": 18, "total_optimizer_steps": 53, "loss": 1.1782757863402367, "learning_rate": 7.413961013653726e-05, "elapsed_seconds": 973.276001708, "tokens_seen": 63056, "tokens_per_second": 64.78737777294741, "mps_allocated_bytes": 2563874560, "pid": 11060}
+{"micro_step": 148, "loss": 1.224717140197754, "elapsed_seconds": 987.5141435409896}
+{"micro_step": 152, "loss": 1.0240226984024048, "elapsed_seconds": 1002.5834117909835}
+{"epoch": 1, "position": 152, "epoch_records": 423, "optimizer_step": 19, "total_optimizer_steps": 53, "loss": 0.9523598104715347, "learning_rate": 7.150326011382604e-05, "elapsed_seconds": 1002.7299770409882, "tokens_seen": 66016, "tokens_per_second": 65.83626849853466, "mps_allocated_bytes": 2557767168, "pid": 11060}
+{"micro_step": 156, "loss": 1.0161199569702148, "elapsed_seconds": 1017.8008673749864}
+{"micro_step": 160, "loss": 1.0508264303207397, "elapsed_seconds": 1035.5571245409956}
+{"epoch": 1, "position": 160, "epoch_records": 423, "optimizer_step": 20, "total_optimizer_steps": 53, "loss": 0.8836775422096252, "learning_rate": 6.879137910571192e-05, "elapsed_seconds": 1035.7226919999812, "tokens_seen": 70065, "tokens_per_second": 67.64841645470221, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 164, "loss": 0.3160558342933655, "elapsed_seconds": 1051.3944239160046}
+{"micro_step": 168, "loss": 0.36819249391555786, "elapsed_seconds": 1061.2432864999864}
+{"epoch": 1, "position": 168, "epoch_records": 423, "optimizer_step": 21, "total_optimizer_steps": 53, "loss": 0.8147599697113037, "learning_rate": 6.601349269314188e-05, "elapsed_seconds": 1061.3918522500026, "tokens_seen": 73518, "tokens_per_second": 69.26565324969482, "mps_allocated_bytes": 2601309184, "pid": 11060}
+{"micro_step": 172, "loss": 0.25589555501937866, "elapsed_seconds": 1078.5490949160012}
+{"micro_step": 176, "loss": 0.9365424513816833, "elapsed_seconds": 1098.2069864999794}
+{"epoch": 1, "position": 176, "epoch_records": 423, "optimizer_step": 22, "total_optimizer_steps": 53, "loss": 0.7472247257828712, "learning_rate": 6.31793583034534e-05, "elapsed_seconds": 1098.3702965409902, "tokens_seen": 76410, "tokens_per_second": 69.56670281473552, "mps_allocated_bytes": 2564425216, "pid": 11060}
+{"micro_step": 180, "loss": 0.6730773448944092, "elapsed_seconds": 1115.2679290410015}
+{"micro_step": 184, "loss": 0.453669935464859, "elapsed_seconds": 1132.2615373749868}
+{"epoch": 1, "position": 184, "epoch_records": 423, "optimizer_step": 23, "total_optimizer_steps": 53, "loss": 0.6681189928203821, "learning_rate": 6.029893093705493e-05, "elapsed_seconds": 1132.4079055000038, "tokens_seen": 79497, "tokens_per_second": 70.20173527038285, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 188, "loss": 0.654159665107727, "elapsed_seconds": 1143.4493688329821}
+{"micro_step": 192, "loss": 0.7739863991737366, "elapsed_seconds": 1164.30085124998}
+{"epoch": 1, "position": 192, "epoch_records": 423, "optimizer_step": 24, "total_optimizer_steps": 53, "loss": 0.638502474874258, "learning_rate": 5.738232820012407e-05, "elapsed_seconds": 1164.4924217499793, "tokens_seen": 83013, "tokens_per_second": 71.28685292365363, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 196, "loss": 0.6160277128219604, "elapsed_seconds": 1184.6035582909826}
+{"micro_step": 200, "loss": 0.9225166440010071, "elapsed_seconds": 1201.1318230829784}
+{"epoch": 1, "position": 200, "epoch_records": 423, "optimizer_step": 25, "total_optimizer_steps": 53, "loss": 0.7025180421769619, "learning_rate": 5.4439794766146746e-05, "elapsed_seconds": 1201.290756582981, "tokens_seen": 86647, "tokens_per_second": 72.12824998875676, "mps_allocated_bytes": 2582469120, "pid": 11060}
+{"micro_step": 204, "loss": 0.3784829080104828, "elapsed_seconds": 1218.48502933298}
+{"micro_step": 208, "loss": 0.29832935333251953, "elapsed_seconds": 1233.6163612079981}
+{"epoch": 1, "position": 208, "epoch_records": 423, "optimizer_step": 26, "total_optimizer_steps": 53, "loss": 0.5592523738741875, "learning_rate": 5.148166639112798e-05, "elapsed_seconds": 1233.7698381659866, "tokens_seen": 90067, "tokens_per_second": 73.00146041330177, "mps_allocated_bytes": 2560044800, "pid": 11060}
+{"micro_step": 212, "loss": 0.2267027199268341, "elapsed_seconds": 1246.4172210829856}
+{"micro_step": 216, "loss": 0.5671510100364685, "elapsed_seconds": 1265.6358555409824}
+{"epoch": 1, "position": 216, "epoch_records": 423, "optimizer_step": 27, "total_optimizer_steps": 53, "loss": 0.5753283463418484, "learning_rate": 4.8518333608872026e-05, "elapsed_seconds": 1265.832130374998, "tokens_seen": 93924, "tokens_per_second": 74.1994121860182, "mps_allocated_bytes": 2600970752, "pid": 11060}
+{"micro_step": 220, "loss": 0.5392154455184937, "elapsed_seconds": 1288.0966847910022}
+{"micro_step": 224, "loss": 0.6639958620071411, "elapsed_seconds": 1308.4880570409878}
+{"epoch": 1, "position": 224, "epoch_records": 423, "optimizer_step": 28, "total_optimizer_steps": 53, "loss": 0.6324080303311348, "learning_rate": 4.5560205233853266e-05, "elapsed_seconds": 1308.6641797909979, "tokens_seen": 97760, "tokens_per_second": 74.70212871235836, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 228, "loss": 0.616024374961853, "elapsed_seconds": 1330.3852160829992}
+{"micro_step": 232, "loss": 0.5309112071990967, "elapsed_seconds": 1345.674131082982}
+{"epoch": 1, "position": 232, "epoch_records": 423, "optimizer_step": 29, "total_optimizer_steps": 53, "loss": 0.49243718571960926, "learning_rate": 4.2617671799875944e-05, "elapsed_seconds": 1345.867303832987, "tokens_seen": 100949, "tokens_per_second": 75.0066516308855, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 236, "loss": 0.8868812322616577, "elapsed_seconds": 1365.280969457992}
+{"micro_step": 240, "loss": 0.3886599540710449, "elapsed_seconds": 1387.6093242909992}
+{"epoch": 1, "position": 240, "epoch_records": 423, "optimizer_step": 30, "total_optimizer_steps": 53, "loss": 0.5261001884937286, "learning_rate": 3.970106906294509e-05, "elapsed_seconds": 1387.7639009160048, "tokens_seen": 104387, "tokens_per_second": 75.21956719806482, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 244, "loss": 0.28944945335388184, "elapsed_seconds": 1395.414387833007}
+{"micro_step": 248, "loss": 0.5289231538772583, "elapsed_seconds": 1417.370985415997}
+{"epoch": 1, "position": 248, "epoch_records": 423, "optimizer_step": 31, "total_optimizer_steps": 53, "loss": 0.6150722373276949, "learning_rate": 3.682064169654663e-05, "elapsed_seconds": 1417.5902804999787, "tokens_seen": 107300, "tokens_per_second": 75.69182822144893, "mps_allocated_bytes": 2592800768, "pid": 11060}
+{"micro_step": 252, "loss": 1.1170049905776978, "elapsed_seconds": 1443.684268165991}
+{"micro_step": 256, "loss": 0.503639817237854, "elapsed_seconds": 1473.1893555409915}
+{"epoch": 1, "position": 256, "epoch_records": 423, "optimizer_step": 32, "total_optimizer_steps": 53, "loss": 0.6455299351364374, "learning_rate": 3.398650730685812e-05, "elapsed_seconds": 1473.368188374996, "tokens_seen": 110604, "tokens_per_second": 75.06881231227554, "mps_allocated_bytes": 2592800768, "pid": 11060}
+{"micro_step": 260, "loss": 0.6394427418708801, "elapsed_seconds": 1495.6175652910024}
+{"micro_step": 264, "loss": 0.4019894301891327, "elapsed_seconds": 1508.1232936659944}
+{"epoch": 1, "position": 264, "epoch_records": 423, "optimizer_step": 33, "total_optimizer_steps": 53, "loss": 0.5535678900778294, "learning_rate": 3.12086208942881e-05, "elapsed_seconds": 1508.4013615409785, "tokens_seen": 113888, "tokens_per_second": 75.50245107419708, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 268, "loss": 0.6189038157463074, "elapsed_seconds": 1533.6882787079958}
+{"micro_step": 272, "loss": 1.393860936164856, "elapsed_seconds": 1591.3415845829877}
+{"epoch": 1, "position": 272, "epoch_records": 423, "optimizer_step": 34, "total_optimizer_steps": 53, "loss": 0.6897326111793518, "learning_rate": 2.849673988617397e-05, "elapsed_seconds": 1599.7385812079883, "tokens_seen": 117085, "tokens_per_second": 73.19008328947548, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 276, "loss": 0.800944447517395, "elapsed_seconds": 1668.869031707989}
+{"micro_step": 280, "loss": 0.8294482827186584, "elapsed_seconds": 1706.5076469159976}
+{"epoch": 1, "position": 280, "epoch_records": 423, "optimizer_step": 35, "total_optimizer_steps": 53, "loss": 0.6095744296908379, "learning_rate": 2.5860389863462765e-05, "elapsed_seconds": 1707.4303234159888, "tokens_seen": 120457, "tokens_per_second": 70.54870605730277, "mps_allocated_bytes": 2582469120, "pid": 11060}
+{"micro_step": 284, "loss": 0.6149184703826904, "elapsed_seconds": 1733.179881958}
+{"micro_step": 288, "loss": 0.21920448541641235, "elapsed_seconds": 1751.6395921249932}
+{"epoch": 1, "position": 288, "epoch_records": 423, "optimizer_step": 36, "total_optimizer_steps": 53, "loss": 0.4386063013225794, "learning_rate": 2.3308831101760466e-05, "elapsed_seconds": 1751.8148777500028, "tokens_seen": 123647, "tokens_per_second": 70.58222964678198, "mps_allocated_bytes": 2576640512, "pid": 11060}
+{"micro_step": 292, "loss": 0.5571975111961365, "elapsed_seconds": 1778.1488852500042}
+{"micro_step": 296, "loss": 0.08433733880519867, "elapsed_seconds": 1797.3219884999853}
+Traceback (most recent call last):
+  File "MP3_WORKSPACE/optimization_90/experiments/train_lora.py", line 63, in <module>
+    target_count=len(item['ids'])-target_start
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Non-finite gradient norm; affected parameters: ['base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.0.self_attn.k_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.k_proj.lora_B.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.0.self_attn.o_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.o_proj.lora_B.default.weight', 'base_model.model.model.layers.0.mlp.gate_proj.lora_A.default.weight', 'base_model.model.model.layers.0.mlp.gate_proj.lora_B.default.weight']

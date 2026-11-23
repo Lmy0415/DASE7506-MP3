@@ -1,0 +1,53 @@
+{
+  "base": "Qwen/Qwen3-0.6B",
+  "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "adapter_sha256": "9236a7c3b3071effa179e700a34c633ab5802dc00c7580f253adb91bae2168e3",
+  "parameters": 606142464,
+  "version": "n41",
+  "source_manifest": {
+    "source/repair.py": "51c516048d97b437c6c4546ebb0fa9db09a3c010478717c301e3d6b81146f0b9",
+    "source/extras.py": "ece985a1cd61e7b7bf75bf8d24f6c1fb1ba6f32035f60ee579a2a3e6acea4738",
+    "source/public_model_identity.json": "f181713962f6fd2edc46b051bb05eaf6ea5c7228c84f3c8f52ccee3180a5a470",
+    "source/config.json": "1453539fafa7517b6c0126fd1d29c32f4ef07bcfe833e91f531a3f144f0582c2",
+    "source/synthetic_fixture.py": "2846de9959586b291a815feb5b7bec9d5a9b126eab422664c9331f21279a0f4e",
+    "source/public_model.py": "4d866f6a871b48698cdb2fb27a560581e800301f8817ab2077d2437fd00c925d",
+    "source/live_model.py": "904e31fb6190861ae4347f025131746b03371c97bfc3a5407e11823a70462200",
+    "source/submission.py": "069c74332bb08785eb12be2fd0479c2d23502d2a97422141280604eec1fcb733",
+    "source/tree-ranker.json": "47e546a8994429c0b266d87f1ac15aa7d74f210b6f29bdcd08a4d8d244dc84cc",
+    "source/extras2.py": "4f16819b8649d1b750a0f972bbecf285c94cd5349f6bace15c224b85f041632d",
+    "source/sql_presentation.py": "59e5ee48b8f3cef9e198c186172eeeccaece39141f4beb827bf9a7439b754bef",
+    "source/quantized_tied.py": "7d653d6ce7915aa6eeb015329e961bc43af64bf9f490d87e61f97f4260c0ef41",
+    "source/synthetic_consensus.py": "77845be72484d57d1b2e47de3b0a1a7a56520f4e7a4afb36444f97fbf200828a",
+    "source/synthetic_compare.py": "3f8e60b9121347788ae50d5380e5b9144bdd688038c2019c7f5e89bea3d4a2f2",
+    "source/ranking.py": "5d92ec5ae55aa7755d600a8a70f53eff27825d94d789e21656a549c4b23036d7",
+    "source/selection.py": "9af7a3a4fe78d975bc685883c2c942712dc684529d2f68fe513bd431fed33490",
+    "source/likelihood.py": "72808fefd96074545515ac68ce503a75e0daab8cb58ae715c6ae7034ed1d9067",
+    "source/model_prompt.py": "b8e3c9604b6a973a13960e6fc1eef94ab21852f2c642e8f7b6d0327bbb08b558",
+    "source/synthesis.py": "c1dbe955f81f938fd2a7739f8a0840cc99149bd5812e497093782a1685e3c20c",
+    "config.json": "2819bb4e460b45299b166bde02a24ff94c72ef32e9bc94815673f3a38b75380c"
+  },
+  "scores": {
+    "validation": {
+      "correct": 108,
+      "n": 120,
+      "mean_tools": 7.4,
+      "predict_seconds": 381.139517035,
+      "score_seconds": 14.702472553000007,
+      "peak_bytes": 4862861312,
+      "predict_cpu": 1306.051816,
+      "score_cpu": 14.392729,
+      "calls": 109
+    },
+    "test": {
+      "correct": 192,
+      "n": 240,
+      "mean_tools": 7.5375,
+      "predict_seconds": 697.085793324,
+      "score_seconds": 30.591909184000087,
+      "peak_bytes": 5061775360,
+      "predict_cpu": 2380.541727,
+      "score_cpu": 30.396444,
+      "calls": 210
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/epoch-1",
+  "step": 70,
+  "tensor_count": 392,
+  "parameters": 10092544,
+  "finite": true,
+  "tensor_kind": "LoRA A/B only",
+  "adapter_sha256": "9236a7c3b3071effa179e700a34c633ab5802dc00c7580f253adb91bae2168e3"
+}

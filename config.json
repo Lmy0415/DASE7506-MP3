@@ -1,0 +1,12 @@
+{
+  "use_ranker": false,
+  "align_projection": true,
+  "semantic_repairs": true,
+  "extra_repairs": true,
+  "policy": "n8-schema-qualified-index-classification",
+  "select_after_checks": true,
+  "use_live_selector": true,
+  "selector_prompt_tokens": 1792,
+  "selector_restricted_digits": true,
+  "synthetic_consensus": true
+}

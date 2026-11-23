@@ -1,0 +1,151 @@
+{"waiting_for_runtime": "n8", "mode": "mps"}
+time="2026-11-13T03:22:06+08:00" level=info msg="stopping colima [profile=mp3-sql]"
+time="2026-11-13T03:22:06+08:00" level=info msg="stopping ..." context=docker
+Stopping 'docker.service', but its triggering units are still active:
+docker.socket
+colima-mp3-sql
+time="2026-11-13T03:22:17+08:00" level=info msg="stopping ..." context=vm
+time="2026-11-13T03:22:17+08:00" level=info msg="Sending SIGINT to hostagent process 34692"
+time="2026-11-13T03:22:17+08:00" level=info msg="Waiting for the host agent and the driver processes to shut down"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Received SIGINT, shutting down the host agent"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Shutting down the host agent"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Stopping forwarding `/var/run/docker.sock` (guest) to `USER_HOME/.colima/mp3-sql/docker.sock` (host)"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Stopping forwarding `/var/run/containerd/containerd.sock` (guest) to `USER_HOME/.colima/mp3-sql/containerd.sock` (host)"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Unmounting disk `colima-mp3-sql`"
+time="2026-11-13T03:22:17+08:00" level=info msg="[hostagent] Shutting down VZ"
+time="2026-11-13T03:22:18+08:00" level=info msg="[hostagent] [VZ] - vm state change: stopped"
+time="2026-11-13T03:22:18+08:00" level=info msg="Waiting for the instance to shut down"
+time="2026-11-13T03:22:19+08:00" level=info msg="The instance colima-mp3-sql has shut down"
+time="2026-11-13T03:22:19+08:00" level=info msg=done
+{"correct": 10, "n": 32, "total_parameters": 606142464, "adapter": "MP3_WORKSPACE/optimization_90/training/lora_resume1/final"}
+{"epoch": 1, "position": 8, "records": 555, "step": 1, "total_steps": 70, "loss": 2.468028210103512, "elapsed_seconds": 17.256631500000367, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 16, "records": 555, "step": 2, "total_steps": 70, "loss": 0.6933371154591441, "elapsed_seconds": 34.19144504200085, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 24, "records": 555, "step": 3, "total_steps": 70, "loss": 1.205077440943569, "elapsed_seconds": 50.776439874985954, "allocated_bytes": 2569653504, "pid": 39991}
+{"epoch": 1, "position": 32, "records": 555, "step": 4, "total_steps": 70, "loss": 0.8284646030515432, "elapsed_seconds": 70.67125516699161, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 40, "records": 555, "step": 5, "total_steps": 70, "loss": 0.8539979345514439, "elapsed_seconds": 93.84074883398716, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 48, "records": 555, "step": 6, "total_steps": 70, "loss": 1.345531652768841, "elapsed_seconds": 115.30550516699441, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 56, "records": 555, "step": 7, "total_steps": 70, "loss": 1.9783890142134624, "elapsed_seconds": 136.47203487498336, "allocated_bytes": 2569653504, "pid": 39991}
+{"epoch": 1, "position": 64, "records": 555, "step": 8, "total_steps": 70, "loss": 0.6021570090670139, "elapsed_seconds": 166.07439704198623, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 72, "records": 555, "step": 9, "total_steps": 70, "loss": 0.9666427492629737, "elapsed_seconds": 197.85833854199154, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 80, "records": 555, "step": 10, "total_steps": 70, "loss": 0.642674500180874, "elapsed_seconds": 222.65173120898544, "allocated_bytes": 2569646592, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0010", "step": 10, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "bee3943eb63ecf08beb2c5b68405d17335a8d1336c6e7e86ef7789c6a1360e55"}}
+{"epoch": 1, "position": 88, "records": 555, "step": 11, "total_steps": 70, "loss": 0.9872266855090857, "elapsed_seconds": 246.64562970900442, "allocated_bytes": 2570161152, "pid": 39991}
+{"epoch": 1, "position": 96, "records": 555, "step": 12, "total_steps": 70, "loss": 0.6757312216795981, "elapsed_seconds": 275.0281362499809, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 104, "records": 555, "step": 13, "total_steps": 70, "loss": 0.3529112581163645, "elapsed_seconds": 294.6311505000049, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 112, "records": 555, "step": 14, "total_steps": 70, "loss": 1.0948471701703966, "elapsed_seconds": 318.2446112920006, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 120, "records": 555, "step": 15, "total_steps": 70, "loss": 0.49650247616227716, "elapsed_seconds": 341.7531066669908, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 128, "records": 555, "step": 16, "total_steps": 70, "loss": 0.37225471111014485, "elapsed_seconds": 374.21115933399415, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 136, "records": 555, "step": 17, "total_steps": 70, "loss": 0.5086717688245699, "elapsed_seconds": 401.3695674169867, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 144, "records": 555, "step": 18, "total_steps": 70, "loss": 0.16618939183535986, "elapsed_seconds": 425.92179629200837, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 152, "records": 555, "step": 19, "total_steps": 70, "loss": 1.9388101946678944, "elapsed_seconds": 442.007899291988, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 160, "records": 555, "step": 20, "total_steps": 70, "loss": 0.06227910969755612, "elapsed_seconds": 464.7141491250077, "allocated_bytes": 2569646592, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0020", "step": 20, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "e89ab153a6053eed46bd6ebf87b33ee2fc98387efa552e6da49b81532ad3ab25"}}
+{"epoch": 1, "position": 168, "records": 555, "step": 21, "total_steps": 70, "loss": 0.2629042007320095, "elapsed_seconds": 485.89670958399074, "allocated_bytes": 2569639680, "pid": 39991}
+{"epoch": 1, "position": 176, "records": 555, "step": 22, "total_steps": 70, "loss": 0.8587352657414158, "elapsed_seconds": 511.5157025840017, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 184, "records": 555, "step": 23, "total_steps": 70, "loss": 0.5767277508275583, "elapsed_seconds": 530.1520822089806, "allocated_bytes": 2570161152, "pid": 39991}
+{"epoch": 1, "position": 192, "records": 555, "step": 24, "total_steps": 70, "loss": 0.7974671586853219, "elapsed_seconds": 551.6707589169964, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 200, "records": 555, "step": 25, "total_steps": 70, "loss": 0.15295904807862826, "elapsed_seconds": 573.7031692919845, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 208, "records": 555, "step": 26, "total_steps": 70, "loss": 0.5719851029571146, "elapsed_seconds": 598.9938147089852, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 216, "records": 555, "step": 27, "total_steps": 70, "loss": 0.49341206764802337, "elapsed_seconds": 621.7536109589855, "allocated_bytes": 2573700352, "pid": 39991}
+{"epoch": 1, "position": 224, "records": 555, "step": 28, "total_steps": 70, "loss": 0.34326598624465987, "elapsed_seconds": 654.0744287499983, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 232, "records": 555, "step": 29, "total_steps": 70, "loss": 0.9595010557677597, "elapsed_seconds": 679.8506019169872, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 240, "records": 555, "step": 30, "total_steps": 70, "loss": 0.11278870503883809, "elapsed_seconds": 708.4069620840019, "allocated_bytes": 2569646592, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0030", "step": 30, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "9293f9a1b419756c7bcc310af984bcbeb6332bfeb0e34f7c713f42ea22ca7c4f"}}
+{"epoch": 1, "position": 248, "records": 555, "step": 31, "total_steps": 70, "loss": 0.1285900343209505, "elapsed_seconds": 733.8173711249838, "allocated_bytes": 2570161152, "pid": 39991}
+{"epoch": 1, "position": 256, "records": 555, "step": 32, "total_steps": 70, "loss": 0.3986348274629563, "elapsed_seconds": 759.1837109169865, "allocated_bytes": 2569639680, "pid": 39991}
+{"epoch": 1, "position": 264, "records": 555, "step": 33, "total_steps": 70, "loss": 0.42101957462728024, "elapsed_seconds": 784.1049000839994, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 272, "records": 555, "step": 34, "total_steps": 70, "loss": 0.34333997243084013, "elapsed_seconds": 804.3444624170079, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 280, "records": 555, "step": 35, "total_steps": 70, "loss": 1.0397848988650367, "elapsed_seconds": 835.6177445839858, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 288, "records": 555, "step": 36, "total_steps": 70, "loss": 0.15675196243682876, "elapsed_seconds": 866.2537045839999, "allocated_bytes": 2569653504, "pid": 39991}
+{"epoch": 1, "position": 296, "records": 555, "step": 37, "total_steps": 70, "loss": 0.13209848757833242, "elapsed_seconds": 898.9258165000065, "allocated_bytes": 2573693440, "pid": 39991}
+{"epoch": 1, "position": 304, "records": 555, "step": 38, "total_steps": 70, "loss": 0.17637915356317535, "elapsed_seconds": 925.7631426669832, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 312, "records": 555, "step": 39, "total_steps": 70, "loss": 0.7850678150571184, "elapsed_seconds": 962.873331958981, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 320, "records": 555, "step": 40, "total_steps": 70, "loss": 0.4493788730178494, "elapsed_seconds": 997.6549738750036, "allocated_bytes": 2570168064, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0040", "step": 40, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "19ef41a955a346091c858af07c88ad46c745fc5a0750dfe2b3830638cedd3210"}}
+{"epoch": 1, "position": 328, "records": 555, "step": 41, "total_steps": 70, "loss": 0.24375992754357867, "elapsed_seconds": 1031.7664230839873, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 336, "records": 555, "step": 42, "total_steps": 70, "loss": 1.13390002536471, "elapsed_seconds": 1050.0070905419998, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 344, "records": 555, "step": 43, "total_steps": 70, "loss": 0.8909093332695193, "elapsed_seconds": 1081.0990071670094, "allocated_bytes": 2569653504, "pid": 39991}
+{"epoch": 1, "position": 352, "records": 555, "step": 44, "total_steps": 70, "loss": 0.49677642702590674, "elapsed_seconds": 1095.8022483339882, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 360, "records": 555, "step": 45, "total_steps": 70, "loss": 0.7635461903264513, "elapsed_seconds": 1114.4668329590058, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 368, "records": 555, "step": 46, "total_steps": 70, "loss": 0.8914186438487377, "elapsed_seconds": 1133.244734374981, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 376, "records": 555, "step": 47, "total_steps": 70, "loss": 0.19132152199745178, "elapsed_seconds": 1151.5235916249803, "allocated_bytes": 2569639680, "pid": 39991}
+{"epoch": 1, "position": 384, "records": 555, "step": 48, "total_steps": 70, "loss": 0.6272485421504825, "elapsed_seconds": 1172.288843916991, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 392, "records": 555, "step": 49, "total_steps": 70, "loss": 1.3059908101567999, "elapsed_seconds": 1206.5573899589945, "allocated_bytes": 2570746112, "pid": 39991}
+{"epoch": 1, "position": 400, "records": 555, "step": 50, "total_steps": 70, "loss": 0.35698442766442895, "elapsed_seconds": 1223.0341632500058, "allocated_bytes": 2569646592, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0050", "step": 50, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "e5c9666cd265b563e5cd601b927363b5d2df4fb75c0f9736c5d193a3b5110bfb"}}
+{"epoch": 1, "position": 408, "records": 555, "step": 51, "total_steps": 70, "loss": 0.9536989070475101, "elapsed_seconds": 1257.136066999985, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 416, "records": 555, "step": 52, "total_steps": 70, "loss": 0.40064172074198723, "elapsed_seconds": 1292.8654697499878, "allocated_bytes": 2569653504, "pid": 39991}
+{"epoch": 1, "position": 424, "records": 555, "step": 53, "total_steps": 70, "loss": 0.48592764692148194, "elapsed_seconds": 1331.8708254169906, "allocated_bytes": 2573700352, "pid": 39991}
+{"epoch": 1, "position": 432, "records": 555, "step": 54, "total_steps": 70, "loss": 0.6154941658605821, "elapsed_seconds": 1356.0186190420063, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 440, "records": 555, "step": 55, "total_steps": 70, "loss": 0.5124310879618861, "elapsed_seconds": 1381.8588909590035, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 448, "records": 555, "step": 56, "total_steps": 70, "loss": 0.1741953354794532, "elapsed_seconds": 1410.1230185839813, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 456, "records": 555, "step": 57, "total_steps": 70, "loss": 0.33661933976691216, "elapsed_seconds": 1439.521036124992, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 464, "records": 555, "step": 58, "total_steps": 70, "loss": 0.23413192830048501, "elapsed_seconds": 1460.4220959169907, "allocated_bytes": 2569639680, "pid": 39991}
+{"epoch": 1, "position": 472, "records": 555, "step": 59, "total_steps": 70, "loss": 0.804476989316754, "elapsed_seconds": 1486.6366410419869, "allocated_bytes": 2561505024, "pid": 39991}
+{"epoch": 1, "position": 480, "records": 555, "step": 60, "total_steps": 70, "loss": 0.27846822270657867, "elapsed_seconds": 1505.536818166991, "allocated_bytes": 2569646592, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0060", "step": 60, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "cf490741647e8114279cbbfa1e00b37a9a5617b3f0977eacd09218733ce397ab"}}
+{"epoch": 1, "position": 488, "records": 555, "step": 61, "total_steps": 70, "loss": 0.31361623108386993, "elapsed_seconds": 1534.9260148750036, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 496, "records": 555, "step": 62, "total_steps": 70, "loss": 0.13519855809863657, "elapsed_seconds": 1561.6125523750088, "allocated_bytes": 2570174976, "pid": 39991}
+{"epoch": 1, "position": 504, "records": 555, "step": 63, "total_steps": 70, "loss": 0.09129078377736732, "elapsed_seconds": 1594.7022206249821, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 512, "records": 555, "step": 64, "total_steps": 70, "loss": 0.6592021825490519, "elapsed_seconds": 1612.5070036670077, "allocated_bytes": 2569646592, "pid": 39991}
+{"epoch": 1, "position": 520, "records": 555, "step": 65, "total_steps": 70, "loss": 0.21302407572511584, "elapsed_seconds": 1640.9412970840058, "allocated_bytes": 2570168064, "pid": 39991}
+{"epoch": 1, "position": 528, "records": 555, "step": 66, "total_steps": 70, "loss": 0.462112634384539, "elapsed_seconds": 1661.9257740419998, "allocated_bytes": 2569639680, "pid": 39991}
+{"epoch": 1, "position": 536, "records": 555, "step": 67, "total_steps": 70, "loss": 0.035932334954850376, "elapsed_seconds": 1677.6623822499823, "allocated_bytes": 2570161152, "pid": 39991}
+{"epoch": 1, "position": 544, "records": 555, "step": 68, "total_steps": 70, "loss": 0.09269027353730053, "elapsed_seconds": 1712.6258204999904, "allocated_bytes": 2572490240, "pid": 39991}
+{"epoch": 1, "position": 552, "records": 555, "step": 69, "total_steps": 70, "loss": 0.043484152090968564, "elapsed_seconds": 1733.3005980000016, "allocated_bytes": 2572486400, "pid": 39991}
+{"epoch": 1, "position": 555, "records": 555, "step": 70, "total_steps": 70, "loss": 0.08027599581206839, "elapsed_seconds": 1737.6766684589966, "allocated_bytes": 2569532160, "pid": 39991}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/step-0070", "step": 70, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "9236a7c3b3071effa179e700a34c633ab5802dc00c7580f253adb91bae2168e3"}}
+{"checkpoint": {"adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/epoch-1", "step": 70, "tensor_count": 392, "parameters": 10092544, "finite": true, "tensor_kind": "LoRA A/B only", "adapter_sha256": "9236a7c3b3071effa179e700a34c633ab5802dc00c7580f253adb91bae2168e3"}}
+{"correct": 23, "n": 32, "total_parameters": 606142464, "adapter": "MP3_WORKSPACE/arbor_worktrees/selector2/artifacts/n8-selector/epoch-1"}
+time="2026-11-13T03:53:36+08:00" level=info msg="starting colima [profile=mp3-sql]"
+time="2026-11-13T03:53:36+08:00" level=info msg="runtime: docker"
+time="2026-11-13T03:53:36+08:00" level=info msg="starting ..." context=vm
+time="2026-11-13T03:53:36+08:00" level=info msg="Using the existing instance `colima-mp3-sql`"
+time="2026-11-13T03:53:37+08:00" level=info msg="Starting the instance `colima-mp3-sql` with internal VM driver `vz`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Replacing `http_proxy` value `http://127.0.0.1:7897` with `http://192.168.5.2:7897`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Replacing `https_proxy` value `http://127.0.0.1:7897` with `http://192.168.5.2:7897`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Replacing `http_proxy` value `http://127.0.0.1:7897` with `http://192.168.5.2:7897`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Replacing `https_proxy` value `http://127.0.0.1:7897` with `http://192.168.5.2:7897`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] hostagent socket created at USER_HOME/.colima/_lima/colima-mp3-sql/ha.sock"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Starting VZ (hint: to watch the boot progress, see `USER_HOME/.colima/_lima/colima-mp3-sql/serial*.log`)"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Mounting disk `colima-mp3-sql` on `/mnt/lima-colima-mp3-sql`"
+time="2026-11-13T03:53:37+08:00" level=info msg="[hostagent] Converting `USER_HOME/.colima/_lima/_disks/colima-mp3-sql/datadisk` (raw) to a raw disk `USER_HOME/.colima/_lima/_disks/colima-mp3-sql/datadisk`"
+time="2026-11-13T03:53:38+08:00" level=info msg="[hostagent] [VZ] - vm state change: running"
+time="2026-11-13T03:53:43+08:00" level=info msg="[hostagent] SSH server does not seem to be running on vsock port, using usernet forwarder"
+time="2026-11-13T03:53:44+08:00" level=info msg="SSH Local Port: 57373"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Waiting for the essential requirement 1 of 3: `ssh`"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] The essential requirement 1 of 3 is satisfied"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Waiting for the essential requirement 2 of 3: `user session is ready for ssh`"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] The essential requirement 2 of 3 is satisfied"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Waiting for the essential requirement 3 of 3: `Explicitly start ssh ControlMaster`"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] The essential requirement 3 of 3 is satisfied"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Waiting for the guest agent to be running"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Forwarding `/var/run/docker.sock` (guest) to `USER_HOME/.colima/mp3-sql/docker.sock` (host)"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Forwarding `/var/run/containerd/containerd.sock` (guest) to `USER_HOME/.colima/mp3-sql/containerd.sock` (host)"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Guest agent is running"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Waiting for the final requirement 1 of 1: `boot scripts must have finished`"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Time sync: guest agent is alive, starting time synchronization"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Forwarding TCP from 0.0.0.0:53 to 0.0.0.0:53"
+time="2026-11-13T03:53:44+08:00" level=warning msg="[hostagent] failed to set up forwarding tcp port 53 (negligible if already forwarded)" error="failed to run [ssh -F /dev/null -o IdentityFile=\"USER_HOME/.colima/_lima/_config/user\" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o NoHostAuthenticationForLocalhost=yes -o PreferredAuthentications=publickey -o Compression=no -o BatchMode=yes -o IdentitiesOnly=yes -o GSSAPIAuthentication=no -o Ciphers=\"^aes128-gcm@openssh.com,aes256-gcm@openssh.com\" -o User=jeff -o ControlMaster=auto -o ControlPath=\"USER_HOME/.colima/_lima/colima-mp3-sql/ssh.sock\" -o ControlPersist=yes -T -O forward -L 0.0.0.0:53:0.0.0.0:53 -N -f -p 57373 127.0.0.1 --]: ``: exit status 255"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] Not forwarding TCP 0.0.0.0:22"
+time="2026-11-13T03:53:44+08:00" level=info msg="[hostagent] The final requirement 1 of 1 is satisfied"
+time="2026-11-13T03:53:44+08:00" level=info msg="READY. Run `limactl shell colima-mp3-sql` to open the shell."
+installing: 386 OK
+installing: amd64 OK
+{
+  "supported": [
+    "linux/arm64",
+    "linux/amd64",
+    "linux/386"
+  ],
+  "emulators": [
+    "python3.12",
+    "qemu-i386",
+    "qemu-x86_64"
+  ]
+}
+time="2026-11-13T03:53:45+08:00" level=info msg="provisioning ..." context=docker
+colima-mp3-sql
+Successfully created context "colima-mp3-sql"
+time="2026-11-13T03:53:47+08:00" level=info msg="starting ..." context=docker
+time="2026-11-13T03:53:48+08:00" level=info msg=done
