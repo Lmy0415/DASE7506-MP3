@@ -15,7 +15,7 @@
 \heading{Agent design}
 The submitted agent (n41) solved 192 of 240 public test tasks (80.00\%) and 108 of 120 validation tasks (90.00\%). A task earns credit only if the submitted SQLite query returns the expected result on all three database instances. This distinction matters: 224 test answers passed the visible instance, but 32 of those failed on at least one additional instance.
 
-Each episode starts by checking the exact draft. The agent then requests the schema and the four cached repair hints. It aligns projected expressions with the visible output columns and builds alternative queries by editing joins, filters, grouping and duplicate handling. A priority rule spends the remaining calls on structurally different queries. The eight-call budget makes duplicate checks particularly costly. The agent keeps the candidates and feedback in the current episode's history. It uses neither cross-task memory nor example retrieval during grading.
+Each episode starts by checking the exact draft. The agent then requests the schema and the four cached repair hints. It aligns projected expressions with the visible output columns and builds alternative queries by editing joins, filters, grouping and duplicate handling. A priority rule spends the remaining calls on structurally different queries. The budget allows eight charged actions; identical actions cannot be repeated, and the final submission is free. The agent keeps the candidates and feedback in the current episode's history. It uses neither cross-task memory nor example retrieval during grading.
 
 If one checked query passes the visible example, the agent submits it. If none passes, it falls back to the draft. When several pass, a LoRA-adapted Qwen model reads the question, example, normalized choices and relevant schema and generates a single option number. The number maps back to the original checked SQL string.
 
@@ -29,13 +29,28 @@ Validation & 108/120 & 381.1 & 14.7 & 4.86 & 7.40\\
 Public test & 192/240 & 697.1 & 30.6 & 5.06 & 7.54\\\bottomrule
 \end{tabular}
 \end{center}
-Calls/task counts charged tools. The model produced 109 one-token completions on validation and 210 on test. The Linux predictor used one worker and four CPU threads. Test prediction consumed 2,380.5 CPU-seconds and scoring 30.4. Peak memory is sampled aggregate resident memory in decimal GB.
+Calls/task counts charged tools. The model produced 109 one-token completions on validation and 210 on test. The Linux predictor used one worker and four CPU threads. Each task used at most one completion. Test prediction consumed 2,380.5 CPU-seconds and scoring 30.4. Peak memory is sampled aggregate resident memory in decimal GB.
 
 \newpage
 \heading{Training and controlled experiments}
 The course supplies 480 training tasks. Fourteen training schemas (57 tasks) were reserved for diagnostics. Repair supervision used the remaining training partition. The selector started from the repair adapter and trained on 555 presentations from 185 tasks. Each presentation paired a supported reference with alternatives that passed the visible example yet failed the three-instance training check. Candidate positions were randomized. Training used one epoch, seed 7506, learning rate $10^{-4}$, gradient accumulation over eight examples and cross-entropy on the candidate digits. Only rank-16 LoRA A/B matrices on attention and MLP projections were trained (scaling factor 32, dropout 0.03).
 
-\textbf{Which changes mattered?} Directly submitting the draft gave 88/240 on public test. Checking the course hints raised that to 162. Aligning output columns and repairing schema references raised it to 184, and semantic edits brought it to 188. These are successive system versions. The comparisons below hold the named controls fixed and count both newly correct and newly incorrect answers.
+\textbf{Development across frozen versions.} The first three interventions recover 100 public test tasks relative to the starter. Later changes produce smaller gains. From v6 to v8, checking a more diverse set of queries costs two test answers.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Version and principal change & Validation /120 & Public test /240\\\midrule
+Starter: submit original draft & 47 & 88\\
+Check original draft and cached hints & 83 & 162\\
+v2: align output columns and repair schema references & 93 & 184\\
+v3: add semantic edits & 103 & 188\\
+v6: expand the rule-generated candidate pool & 109 & 189\\
+v8: check a more diverse set of queries & 108 & 187\\
+n8: normalize SQL and select with LoRA & 108 & 191\\
+n41: verify the choice on synthetic fixtures & 108 & 192\\\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Controlled comparisons.} A version difference can reflect several changes at once. To isolate the selector, I compare the same implementation with identical tool checks and switch the trained selector on or off. A fix is a previously incorrect answer that now passes all three instances; a loss is the reverse.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}Xlrr@{}}\toprule
@@ -48,10 +63,35 @@ Reweight partial support from the draft and hints (n48); same frozen model and c
 \end{center}
 The last comparison illustrates why I asked for gains and losses by question. Reweighting improved the 57-task training diagnostic from 49 to 51. On public test it changed seven answers, gained one and lost one. It also tied n41 on validation. I report the simpler n41 configuration. Repeated comparisons on the released public test limit what its score tells us about new schemas.
 
-\heading{Where the system fails}
-Consider counting papers written by authors at an institution. Counting authorship rows and counting distinct papers agree if each paper has one matching author. A paper with two matching coauthors separates the answers. A successful visible check therefore leaves the meaning of the count unresolved.
+\newpage
+\heading{One episode: which stadiums never hosted an event?}
+A held-out training question asks: \emph{Find the names of stadiums which have never had any event.} The visible answer contains two stadium names. The supplied draft selects stadiums whose opening year is missing. Missing dates and absent events describe different facts. Checking the exact draft returned a mismatch, and the controller continued.
 
-The 12 validation errors divide into two groups. On eight, a checked alternative already passed all three instances. A better selector could recover those tasks with the same tool history. On the other four, every checked alternative failed. Reordering the choices cannot recover a query that never entered the menu. This is why I distinguish the quality of candidate generation from the quality of final selection.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Charged action & Evidence available to the agent\\\midrule
+1: check draft & The draft fails the visible example.\\
+2--3: schema and hints & The schema exposes the stadium identifier and its matching field in the event table. The controller constructs alternatives.\\
+4--8: check alternatives & Five distinct alternatives are checked. Three match the visible result, including both queries below and a query returning all stadium names.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{A. Submitted by n41.} The set difference removes names associated with a missing opening year. It never inspects an event.
+\begin{verbatim}
+SELECT stadium.name FROM stadium
+EXCEPT
+SELECT stadium.name FROM stadium
+WHERE stadium.Opening_year IS NULL
+\end{verbatim}
+\textbf{B. Checked and available.} The left join retains each stadium and attaches any matching events. A stadium without a match has a null event identifier in the joined row.
+\begin{verbatim}
+SELECT stadium.name FROM stadium
+LEFT JOIN event ON stadium.ID = event.Stadium_ID
+WHERE event.ID IS NULL
+\end{verbatim}
+Both answers matched the two visible names. Across the three training grading instances, B passed all three and A failed at least one. For example, a stadium can have a known opening year and host an event: if its name is unique, A includes it and B excludes it. This illustrates how the queries can disagree. The agent saw only public feedback when it chose A; the other instance outcomes were used afterwards to diagnose the error.
+
+\textbf{Selection versus coverage.} The 12 validation errors divide into two groups. On eight, a checked alternative already passed all three instances. A better selector could recover those tasks with the same tool history. On the other four, every checked alternative failed. Reordering the choices cannot recover a query that never entered the menu. This is why I distinguish the quality of candidate generation from the quality of final selection.
 
 \newpage
 \heading{Offline reproduction}
